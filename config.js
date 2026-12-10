@@ -1,12 +1,12 @@
 /* Configuración de la app INSEDE.
    driveUrl: pega aquí la dirección (URL) de la "aplicación web" de Apps Script
-  /* Dirección de la app de las trabajadoras sociales (para el botón "Modificar" de Aprobación). Se llena al publicar. */
-  appTsUrl: 'https://insede-socieconomicos.github.io/insede-app/',
              que termina en /exec. Ejemplo: 'https://script.google.com/macros/s/XXXX/exec'
    colegios: catálogo (fuente: LISTADO DE COLEGIOS Y CLAVES.xlsx).
              c = nombre del colegio; k = clave inicial por nivel.
              Un colegio sin claves { } se captura con clave y nivel a mano. */
 window.INSEDE_CFG = {
+  /* Dirección de la app de las trabajadoras sociales (para el botón "Modificar" de Aprobación). Se llena al publicar. */
+  appTsUrl: 'https://insede-socieconomicos.github.io/insede-app/',
   driveUrl: 'https://script.google.com/macros/s/AKfycbxWQX_zcb-8wiMSfdshiIullNjudgjNJNiU6_Dl5BJYzWDa5-LSwy5aTFlCPzfNi5WVwg/exec',
   colegios: [
     { c: 'ALBERT EINSTEIN', k: { Preescolar: 'CAEK-', Primaria: 'CAEP-' } },
