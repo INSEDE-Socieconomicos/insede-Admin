@@ -4,6 +4,11 @@
 <title>INSEDE · Administración</title>
 <meta name="theme-color" content="#0196DB">
 <meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="INSEDE Admin">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js?v=27"></script>
@@ -483,4 +488,5 @@ function vistaMapa(){
    h('div',{class:'card mapside'},h('b',{},P.length+' domicilios · '+conU.length+' estudios en el mapa'),
     sinU.length?h('div',{},h('p',{class:'nota'},'Sin ubicación ('+sinU.length+'):'),...sinU.map(e=>h('div',{class:'item'},h('b',{},e.clave+' · '+nomE(e)),h('div',{},[e.domicilio,e.colonia,e.cp,e.municipio].filter(Boolean).join(', ')||'Sin domicilio capturado'),h('div',{class:'nota'},e.ubicacion==='No encontrada'?'Google no encontró este domicilio: revisa la captura o usa "Ubicar pendientes" después de corregirlo.':'Aún no se ubica.')))):h('p',{class:'nota'},'Todos los estudios filtrados tienen ubicación.'),
     h('button',{class:'b',style:'margin-top:8px',onclick:(ev)=>ubicarPend(ev.currentTarget)},'Ubicar domicilios pendientes'+(pend?' ('+pend+')':''))))];}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
