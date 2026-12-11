@@ -171,7 +171,7 @@ function go(v){vista=v;menu();const V={revision:vistaRevision,captura,estudios,t
 
 /* ---------- Captura ---------- */
 /* Ciclos escolares: desde 2027 - 2028 y se agrega uno nuevo cada año */
-const CICLOS=(()=>{const a=[],fin=Math.max(2027,new Date().getFullYear()+1);for(let y=2027;y<=fin;y++)a.push(y+' - '+(y+1));return a;})(),CICLO0=CICLOS[CICLOS.length-1];
+const CICLOS=(()=>{const a=[],fin=Math.max(2027,new Date().getFullYear()+1);for(let y=2026;y<=fin;y++)a.push(y+' - '+(y+1));return a;})(),CICLO0=CICLOS[CICLOS.length-1];
 let C={colegio:'',nivel:'',ciclo:CICLO0,ts:'',fecha_entrega:'',beca:'Nueva',al:'',ap:'',dom:'',dext:'',dint:'',fra:'',cru:'',cru2:'',col_:'',cp_:'',mun:'',tel:''};
 let HER={tiene:'No',lista:[]};
 const C0=()=>({colegio:'',nivel:'',ciclo:CICLO0,ts:'',fecha_entrega:'',beca:'Nueva',al:'',ap:'',dom:'',dext:'',dint:'',fra:'',cru:'',cru2:'',col_:'',cp_:'',mun:'',tel:''});
