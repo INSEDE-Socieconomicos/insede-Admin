@@ -461,8 +461,9 @@ function vistaMapa(){
  const mapa=h('div',{class:'mapdiv'}),est=h('p',{class:'nota',role:'status'},''),barra=h('div',{style:'display:none'});
  const ubicarPend=async(btn)=>{if(btn)btn.disabled=true;est.textContent='Ubicando domicilios en el mapa…';try{let j,tot=0;do{j=await api('ubicar_pendientes');tot+=j.n||0;est.textContent='Ubicados '+tot+'…';}while(j.resta>0&&(j.n||j.nf));await cargar();toast(tot?'Se ubicaron '+tot+' domicilios':'No hubo domicilios nuevos que ubicar');go('mapa');}catch(e){est.textContent=e.message;if(btn)btn.disabled=false;}};
  if(pend&&!mapAuto){mapAuto=true;setTimeout(()=>ubicarPend(),300);}
- /* agrupar por domicilio */
- const P=[];conU.forEach(e=>{const la=+e.lat,lo=+e.lng,k=la.toFixed(5)+','+lo.toFixed(5);let p=P.find(x=>x.k===k);if(!p){p={k,lat:la,lng:lo,est:[]};P.push(p);}p.est.push(e);});
+ /* agrupar por familia */
+ const P=[];conU.forEach(e=>{const la=+e.lat,lo=+e.lng,k=e.familia?'F:'+e.familia:'E:'+e.id;let p=P.find(x=>x.k===k);if(!p){p={k,lat:la,lng:lo,est:[]};P.push(p);}p.est.push(e);});
+ {const v={};P.forEach(p=>{const c=p.lat.toFixed(4)+','+p.lng.toFixed(4),n=v[c]=(v[c]||0)+1;if(n>1){const a=(n-1)*2.4,r=0.00012*Math.ceil((n-1)/6);p.lat+=r*Math.sin(a);p.lng+=r*Math.cos(a);}});}   /* una familia por pin; si dos familias caen en el mismo punto se separan unos metros */
  const ORD=['Revisión requerida','Asignado','Pendiente','Por aprobar','Aprobado','Entregado al colegio','Cancelado'];
  const colorP=(p)=>MAP_COL[p.est.map(e=>e.estatus).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b))[0]]||'#0196DB';
  (async()=>{let Lf;try{Lf=await cargaLeafletA();}catch(e){mapa.replaceChildren(h('p',{class:'nota',style:'padding:14px'},e.message));return;}
