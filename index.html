@@ -490,5 +490,7 @@ function vistaMapa(){
    h('div',{class:'card mapside'},h('b',{},P.length+' domicilios · '+conU.length+' estudios en el mapa'),
     sinU.length?h('div',{},h('p',{class:'nota'},'Sin ubicación ('+sinU.length+'):'),...sinU.map(e=>h('div',{class:'item'},h('b',{},e.clave+' · '+nomE(e)),h('div',{},[domE(e),e.fracc,e.colonia,e.cp,e.municipio].filter(Boolean).join(', ')||'Sin domicilio capturado'),h('div',{class:'nota'},e.ubicacion==='No encontrada'?'Google no encontró este domicilio: revisa la captura o usa "Ubicar pendientes" después de corregirlo.':'Aún no se ubica.')))):h('p',{class:'nota'},'Todos los estudios filtrados tienen ubicación.'),
     h('button',{class:'b',style:'margin-top:8px',onclick:(ev)=>ubicarPend(ev.currentTarget)},'Ubicar domicilios pendientes'+(pend?' ('+pend+')':''))))];}
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){let rec=false;const hay=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rec||!hay)return;rec=true;location.reload();});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{});});}).catch(()=>{});}
 </script></body></html>
